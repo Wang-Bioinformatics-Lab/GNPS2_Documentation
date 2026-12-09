@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Multi-step MassQL app allows users to run sequential MassQL queries on the clustered MGF (consensus spectra) generated from GNPS2 Classical or Feature-Based Molecular Networking (CMN/FBMN) jobs. By sequentially using multiple query conditions, users can refine candidate detection (e.g., first filtering for a general fragment, then narrowing to specific isomers), making it especially useful for exploring structurally related features such as bile acid isomers.
+The Multi-step MassQL app allows users to run sequential MassQL queries on the clustered MGF (consensus spectra) generated from GNPS2 Classical or Feature-Based Molecular Networking (CMN/FBMN) jobs. Everything Bagel jobs are also supported. By sequentially using multiple query conditions, users can refine candidate detection (e.g., first filtering for a general fragment, then narrowing to specific isomers), making it especially useful for exploring structurally related features such as bile acid isomers.
 
 ## When to Use
 
@@ -21,66 +21,69 @@ While it will be further expanded to other metabolite classes, currently, please
 
 ## Input Requirements
 
-* GNPS2 Task ID from a completed, public CMN or FBMN job  
-* Or select “**Load query example**” to run the pipeline on a demonstration dataset.
+* GNPS2 Task ID from a completed, public CMN, FBMN or Everything Bagel job  
+* Or click “**Load example**” to run the pipeline on a demonstration dataset.
 
 ## Step-by-Step Instructions
+
+The figures below use the app's **Load example** dataset. The MassQL search runs entirely in your browser; your data are not sent anywhere.
 
 ### Step 1 – Open the Application
 
 Open the app in your browser using the direct URL: [https://multistep-massql.gnps2.org/](https://multistep-massql.gnps2.org/)
 
+At the top of the page, **Bile-acid ontology trees** shows the mono-, di- and trihydroxy classification trees that the queries follow. Below it, **1 · Data source** is where you load your data.
+
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_1.png)
 
-**Figure 1:** Initial interface of the Multi-step MassQL Bile Acid Isomer Annotation App. The application is pre-configured with a validated sequence of MassQL queries for the detection and annotation of bile acid isomers. Users can input their own FBMN task ID or load an example dataset to run the analysis without manually defining queries.
+**Figure 1:** Initial interface of the Multi-step MassQL bile-acid isomer annotation app. (1) GNPS2 Task ID and server. (2) **Load example** loads a demonstration dataset. (3) **Run bile-acid pipeline** applies the validated sequence of MassQL queries. No query editing is needed.
 
-### Step 2 – Enter the GNPS2 Task ID
+### Step 2 – Load the Data
 
-Paste your Task ID into the field labeled “**FBMN task ID:**”. This will fetch the clustered MGF associated with your molecular networking job. Make sure the job is public; otherwise, the app will not be able to access the data. Alternatively, click **“Load example dataset”** to test the app.
+Paste your Task ID into **GNPS2 Task ID** (1 in Figure 1), choose the **Server** and click **Fetch task**. This retrieves the clustered MGF associated with your molecular networking job. Everything Bagel jobs are also supported: for them, the app uses the MGF of aligned features of the job. Make sure the job is public; otherwise the app will not be able to access the data. Alternatively, click **Load example** (2) to test the app, or drop your own `.mgf` file (optionally with a library-matches `.tsv`) on the drop area.
 
-### Step 3 – Running the Analysis
+### Step 3 – Run the Analysis
 
-Click “**Run Query**”. The pre-configured bile acid MassQL queries will automatically be applied to the consensus MGF file from your job. No query editing is required.
+Click **Run bile-acid pipeline** (3 in Figure 1). The pre-configured bile acid MassQL queries are applied to the consensus MGF. When the analysis finishes, the app reports how many scans passed stage-1 filtering and were classified.
 
 ### Step 4 – View the Results
 
-Once the analysis is complete, the **Multi-Step MassQL Results** page displays four tabs: **Visualizations, Classified, Library Matches,** and **Full Table**.
+The results are shown in five tabs: **Visualizations**, **Classified**, **Library Matches**, **Full Table** and **Executed Queries**. The counters at the top of each tab give the total number of scans, how many passed stage-1 filtering, how many were classified and how many are potentially chimeric.
 
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_2.png)
 
-**Figure 2:** Interface of the Multi-step MassQL Bile Acid Isomer Annotation App upon completion of the analysis. The blue rectangle highlights the location of the four main result tabs (Visualizations, Classified, Library Matches, and Full Table).
+**Figure 2:** Result tabs of the Multi-step MassQL app: (1) Visualizations, Classified, Library Matches, Full Table and Executed Queries.
 
 #### Visualizations Tab
 
-The **Visualizations** tab (Figure 3) presents the **Bile Acid Classification Tree** for each detected feature. Users can select a feature from the dropdown list to view its “classification”, which is highlighted in the tree. In case of more than one classification (if the features satisfy more than one MassQL isomer query, which can happen if it is a chimeric spectrum) – all classifications will be provided in the dropdown menu. 
+The **Visualizations** tab (Figure 3) shows the **bile acid classification tree** for each classified feature. Select a feature from the list, or step through the features with the arrow buttons; the classification path of the selected feature is highlighted in the tree and written above it. A feature that satisfies more than one isomer query, which can happen for a chimeric spectrum, is flagged and has all of its classifications listed. Use **Download tree (SVG)** to save the figure. Clicking a node of the tree filters the Classified tab to the features whose path passes through that node.
 
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_3.png)
 
-**Figure 3:** *Feature Classification* tab from the Multi-step MassQL App. This view displays the bile acid classification tree for a selected feature from the analysis results. Each colored block represents a classification level, starting from broad categories such as *Monohydroxy*, *Dihydroxy*, or *Trihydroxy* (left) and progressing through intermediate classification stages (center) to the most specific structural assignments (right). The highlighted path indicates the classification assigned to the selected feature, here showing the progression from *Monohydroxy* → *Monohydroxy_stage1*. This hierarchical structure enables quick identification of bile acid isomers by following the spectral pattern–based filtering steps.
+**Figure 3:** Visualizations tab. (1) Summary counters. (2) Feature selector with previous/next buttons. (3) Classification of the selected feature, here *Trihydroxy* → *Trihydroxy_stage1*. (4) Classification tree. Each column is a classification level: category (green), stage 1 and stage 2 confirmation (teal and blue), then isomer levels 1 to 3 (purple shades). The path of the selected feature is highlighted and the other nodes are faded.
 
 #### Classified Tab
 
-The *Classified* tab (Figure 4) provides a feature-by-feature summary of the bile acid isomer annotations assigned by the application. For each spectrum (*scan*), it reports the most likely isomeric classification based on the sequence of matched queries (*classification* column) and lists all queries that matched that spectrum (*query_validation* column). This tab is particularly useful for verifying the evidence supporting each annotation, as well as for filtering, searching, and exporting the classification results for downstream analysis.
-
-Users can interactively filter, adding or removing column filters to refine their view, enabling efficient exploration of specific results. Available columns include, but are not limited to, scan, spectrum ID, precursor mass, SMILES, and InChI, allowing flexible searches and a targeted view of the classification output.
+The **Classified** tab (Figure 4) lists every classified feature with its **most specific class** and its **full path** through the tree, and the query validation results. It is useful for checking the evidence behind each annotation and for exporting the classification. Use the filters to narrow the table: *most specific class*, *tree node*, *full path*, *query validation*, *scan*, *precursor m/z* and *chimeric*, and **Clear filters** to reset them. Scroll the table sideways to see more columns, such as the precursor mass and the compound name.
 
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_4.png)
 
-**Figure 4:** Example of the *Classified* tab from the Multi-step MassQL App. Each row represents a feature (scan) annotated in the analysis. The “classification” column indicates the most likely bile acid isomer based on the sequential MassQL queries, while the “query_validation” column lists all queries that matched the corresponding spectrum.
+**Figure 4:** Classified tab. (1) Tab selector. (2) Summary counters. (3) Filters. (4) **Download TSV** and **MGF (validated)** buttons. (5) Table with one row per classified feature (scan).
 
 #### Library Matches Tab
 
-The *Library Matches* tab lists all consensus spectra from the input GNPS2 job that matched a reference spectrum in the GNPS spectral libraries. In the context of bile acid isomer annotation, this view allows users to quickly assess which compounds in their dataset were annotated by library matching and verify whether they were also classified  by the sequential MassQL queries. Each row represents a matched spectrum and includes details such as **scan**, **query_validation** (whether the spectrum passed the query), **compound name**, **precursor mass**, and other metadata. The table can be downloaded in full for offline review. Users can also apply interactive filters to explore the data. In the event of a mismatch in the library annotation of the steroid core and the MassQL isomer query prediction, results should be validated by further downstream experiments, such as retention time matching with authentic standards. This validation step is necessary to confirm all predicted steroid core assignments. 
+The **Library Matches** tab lists the consensus spectra that matched a GNPS reference library, together with their classification and query validation (Figure 5). This view shows which library-annotated compounds were also classified by the MassQL queries. If the library annotation of the steroid core and the MassQL isomer prediction disagree, validate the result with further experiments, such as retention time matching with authentic standards. Such a validation is needed to confirm all predicted steroid core assignments.
 
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_5.png)
 
-**Figure 5:** Example of the *Library Matches* tab from the Multi-step MassQL App. The table lists all consensus spectra matching entries in the GNPS spectral libraries, including query validation status and associated metadata. A summary at the bottom shows counts of spectra passing or failing the MassQL queries.
+**Figure 5:** Library Matches tab. (1) Tab selector. (2) Summary counters. (3) Table filter (here “_stage1;”, which keeps the validated rows) and **Download TSV**. (4) Table of matched spectra with scan, classification, query validation and compound name.
 
 #### Full Table Tab
 
-The *Full Table* tab contains all consensus spectra from the input GNPS2 job, regardless of whether they matched any entry in the GNPS spectral libraries. This comprehensive view ensures that users can evaluate query matches across both annotated and unannotated features. Columns include scan, query_validation, precursor mass, SMILES, InChI, and other metadata fields. As with the Library Matches tab, the full table can be downloaded, and interactive filters allow users to focus on subsets of interest, such as specific precursor masses or structural annotations.
+The **Full Table** tab contains all consensus spectra of the job, whether or not they matched a library entry, so you can evaluate the query matches across annotated and unannotated features (Figure 6). As in the other tabs, the table can be filtered, sorted and downloaded.
 
 ![](img/metaboapps/2_Multi_step_MassQL/Multi_step_MassQL_6.png)
 
-**Figure 6:** Example of the *Full Table* tab from the Multi-step MassQL App. This table lists all consensus spectra from the input GNPS2 job, including both annotated and unannotated features, along with query validation results and metadata.
+**Figure 6:** Full Table tab. (1) Tab selector. (2) Summary counters. (3) Table filter (here “hydroxy”) and download buttons. (4) Table of all consensus spectra with scan, query validation and precursor *m/z*.
 
+The **Executed Queries** tab records the sequence of MassQL queries that was run, for documentation and reproducibility.

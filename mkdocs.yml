@@ -40,6 +40,7 @@ nav:
         - CMMC Analysis dashboard: metaboapp_CMMC_dashboard.md
         - Conjugated Metabolome Explorer: metaboapp_Conjugated_Metabolome_Explorer.md
         - Reverse Metabolomics: metaboapp_Reverse_Metabolomics.md
+        - LiBRA: metaboapp_LiBRA.md
 
 
     - Tandem Mass Spectrometry Data Analysis:
