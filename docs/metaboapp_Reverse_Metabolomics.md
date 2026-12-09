@@ -18,9 +18,9 @@ The Reverse Metabolomics Analysis Tool requires Universal Spectrum Identifiers (
 
 ## Output Overview
 
-After running the MASST query, the Reverse Metabolomics Analysis Tool provides multiple outputs to facilitate interpretation and downstream analysis. Users can generate interactive heatmaps by selecting their preferred visualization type and clicking "Generate Heatmap". These heatmaps summarize the distribution of matching MS/MS spectra across sample groups defined by the associated metadata.
+After running the search, the Reverse Metabolomics Analysis Tool provides multiple outputs to facilitate interpretation and downstream analysis. The searches are run with FASST (fast MASST) against the public repository index, and the matches are joined to the ReDU sample metadata. The results are shown as interactive heatmaps that summarize the distribution of the matching MS/MS spectra across sample groups defined by the associated metadata (a query with a single compound gets a bar chart instead of a heatmap). The heatmap updates as you change the filters and options.
 
-Results can be downloaded as CSV tables or PNG images for external analysis and reporting. Three visualization modes are available:
+Results can be downloaded as CSV tables or SVG images for external analysis and reporting. Three heatmap types are available:
 
 * Raw counts – Displays the absolute number of direct spectral matches per metadata category.  
 * Log-transformed counts – Applies a log₂ transformation to highlight patterns in low-abundance matches.  
@@ -30,51 +30,68 @@ Results can be downloaded as CSV tables or PNG images for external analysis and 
 
 ### Step 1 – Open the application
 
-Access the Reverse Metabolomics webpage by navigating to [https://reverse-metabolomics.gnps2.org/](https://reverse-metabolomics.gnps2.org/). The interface provides the following options:
+Access the Reverse Metabolomics webpage by navigating to [https://reverse-metabolomics.gnps2.org/](https://reverse-metabolomics.gnps2.org/). The analysis runs in your browser: your ReDU file never leaves your machine, and only the USIs and search settings are sent to the FASST search service. The page has two steps:
 
-1. Load example data – populates the USI input table with predefined examples.  
-2. USI Input Data – a table where users can manually enter or paste USIs along with corresponding compound names.  
-3. MASST Query Parameters – adjustable search settings for the MASST query.  
-4. Run MASST Query – initiates the search across public LC–MS/MS datasets.  
-5. Clear All Cache – removes stored data from previous searches.
+1. **ReDU sample metadata** – the metadata used to interpret the matches. A copy of the ReDU metadata is built into the page, and the card shows the number of files it describes and its version. ReDU is updated daily; to use newer data, download the dump from [redu.gnps2.org/dump](https://redu.gnps2.org/dump) and load it with **Load a newer file**. It is saved in your browser for next time (**Export compact copy** and **Forget saved copy** manage the saved copy).  
+2. **Search configuration** – the query spectra and the search parameters, as described below.
+
+The **Search configuration** step has the following options:
+
+1. **Example set 1**, **Example set 2** and the **Paste or import a list…**, **Export list**, **+ Add row** and **Clear** buttons – fill in or manage the list of query spectra.  
+2. **Query spectra (USIs)** – a table where users can manually enter or paste USIs along with the corresponding compound names. There is no limit on the number of USIs.  
+3. **FASST search parameters** – adjustable search settings.  
+4. **Run FASST search** – starts the search across public LC–MS/MS datasets.  
+5. **New query** – clears the query and the results to start again. **Copy shareable link** copies a link that keeps your query and settings.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_1.png)
 
-**Figure 1\.** Initial interface of the *Reverse Metabolomics Analysis Tool*. (1) Option to load example data. (2) Field to input or upload USIs (*Universal Spectrum Identifiers*) and corresponding compound names. (3) MASST query parameter settings. (4) Button to execute the search (*Run MASST Query*). (5) Option to clear all cache.
+**Figure 1.** Initial interface of the *Reverse Metabolomics Analysis Tool*. (1) ReDU sample metadata. (2) Example sets and tools to import or export a list of USIs. (3) Table of query spectra (USIs and compound names). (4) FASST search parameters. (5) Button to run the search (*Run FASST search*). (6) Button to start a new query.
 
-Once the USIs are loaded, the MASST query parameters can be expanded and configured to refine the search (Figure 2). These settings include (1) database selection, (2) enabling or disabling analog search, (3) precursor mass tolerance, (4) fragment mass tolerance, and (5) minimum cosine score. 
+The FASST search parameters (Figure 2) are: (1) the database (the FASST index to search), (2) analog search on or off, (3) the precursor *m/z* tolerance, which is also used to filter the matches by delta mass, (4) the fragment *m/z* tolerance, and (5) the minimum cosine similarity threshold.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_2.png)
 
-**Figure 2:** MASST query parameter configuration, showing (1) selection of the reference database for spectral matching, (2) option to enable or disable analog search, (3) precursor m/z tolerance setting, (4) fragment m/z tolerance setting, and (5) cosine similarity threshold for match acceptance.
+**Figure 2:** FASST search parameters, showing (1) the database for spectral matching, (2) the option to enable or disable analog search, (3) precursor *m/z* tolerance, (4) fragment *m/z* tolerance, and (5) cosine similarity threshold for match acceptance.
 
 ### Step 2 – Enter the USI and configure analysis parameters
 
-In this step, Universal Spectrum Identifiers (USIs) are entered into the input table, each corresponding to a specific MS/MS spectrum of interest (Figure 3). For demonstration purposes, the built-in example dataset is used, which automatically populates the table with predefined USIs and associated compound names — *phenylalanine–cholic acid* (Phe–CA), *phenylalanine–butanoic acid* (Phe–C4:0), and *histidine–butanoic acid* (His–C4:0). The delta mass tolerance can then be set to define the allowed mass deviation for matching results, after which the analysis is initiated by clicking **Run Example**.
+In this step, Universal Spectrum Identifiers (USIs) are entered into the table, each corresponding to a specific MS/MS spectrum of interest (Figure 3). For demonstration purposes, the built-in example is used: **Example set 1** fills the table with predefined USIs and compound names — *phenylalanine–cholic acid* (Phe–CA), *phenylalanine–butanoic acid* (Phe–C4:0), and *histidine–butanoic acid* (His–C4:0). The precursor *m/z* tolerance can then be set to define the allowed mass deviation, after which the analysis is started by clicking **Run FASST search**.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_3.png)
 
-**Figure 3:** Data input interface of the Reverse Metabolomics App, showing (1) the option to load example data, (2) the USI and compound name table with the molecules Phe–CA, Phe–C4:0, and His–C4:0, (3) delta mass tolerance adjustment, and (4) the button to run the example query.
+**Figure 3:** Data input interface of the Reverse Metabolomics App, showing (1) the example sets, (2) the USI and compound name table with the molecules Phe–CA, Phe–C4:0, and His–C4:0, (3) the precursor *m/z* tolerance, and (4) the button to run the search.
 
 ### Step 3 – View the Results
 
-After clicking **Run Example** in the previous step, the interface updates to display the analysis configuration and visualization options (Figure 4). The **Organism Filter** (1) allows restricting results to Humans, Rodents, or All Organisms. The Analysis Options panel enables selecting a metadata variable (2) – for example, UBERONBodyPartName – and optionally excluding specific categories from the analysis (3). Heatmap settings include choosing the heatmap type (4) – raw counts, log-transformed counts, or ReDU-normalized counts – and selecting a clustering metric (5), with options such as *Bray-Curtis*, *Correlation*, *Cosine*, *Euclidean*, among others. Users can also adjust the heatmap dimensions before generation. Clicking Generate Heatmap (6) produces an interactive visualization, while Download counts table (7) exports the summary statistics, including raw match counts for each metadata category, matched compound names, and the number of unique compounds detected.
+The searches are run for each USI, with a progress bar and a message for each of them. When they finish, the app reports the number of matches and the **Analysis options** and the heatmap are shown (Figure 4). The **Organism** filter (1) restricts the results to Humans, Rodents or All organisms (or to a manual list of taxa). The **Analysis variable** (2) is the ReDU metadata variable used to group the matches – body part, disease, biological sex or age – and **Exclude from analysis** (3) optionally removes specific categories from the analysis. Heatmap settings include the **Heatmap type** (4) – raw counts, log-transformed counts, or ReDU-normalized counts – and the **Clustering metric** (5), with options such as *Bray-Curtis*, *Canberra*, *Correlation*, *Cosine*, *Euclidean*, among others. The columns and rows can also be clustered (6), and the size of the heatmap adjusted.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_4.png)
 
-**Figure 4:** Post-query configuration options: (1) organism filter (Humans, Rodents, All Organisms), (2) analysis variable, (3) optional exclusion, (4) heatmap type (raw, log-transformed, ReDU-normalized), (5) clustering metric (e.g., *Bray-Curtis, Correlation, Cosine, Euclidean*), (6) heatmap generation, and (7) table download.
+**Figure 4:** Analysis options and heatmap settings: (1) organism filter (Humans, Rodents, All organisms), (2) analysis variable, (3) optional exclusion of categories, (4) heatmap type (raw, log-transformed, ReDU-normalized), (5) clustering metric (e.g., *Bray-Curtis, Canberra, Correlation, Cosine, Euclidean*), and (6) clustering of columns and rows.
 
-After configuring the heatmap parameters, the results can be visualized to reveal patterns of spectral matches across the selected analysis variables. For example, using the provided dataset, Figure 5 shows heatmaps generated for (1) **UBERONBodyPartName**, highlighting the distribution of the compounds *His-C4:0*, *Phe-C4:0*, and *Phe-CA* across different body parts, and (2) **DOIDCommonName**, illustrating their occurrence across various disease states. These visualizations facilitate the identification of biological or clinical contexts where specific compounds are more prevalent.
+The heatmap reveals patterns of spectral matches across the selected analysis variable. For example, using the provided dataset, Figure 5 shows the heatmaps generated for (1) **Body part**, highlighting the distribution of the compounds *His-C4:0*, *Phe-C4:0*, and *Phe-CA* across different body parts, and (2) **Disease**, illustrating their occurrence across various disease states. These visualizations facilitate the identification of biological or clinical contexts where specific compounds are more prevalent. **Download data (CSV)** exports the data behind the heatmap and **Download chart (SVG)** saves the figure.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_5.png)
 
-**Figure 5:** Example heatmaps generated from the example dataset: (1) normalized spectral matches by body part (UBERONBodyPartName) and (2) normalized spectral matches by disease (DOIDCommonName).
+**Figure 5:** Example heatmaps generated from the example dataset: (1) spectral matches by body part and (2) spectral matches by disease.
 
-At the end of the workflow, users can preview the merged dataset containing all matched spectra and their associated metadata (Figure 6). This table includes information such as delta mass, USI, charge, cosine score, number of matching peaks, dataset ID, compound name, and file path, allowing for detailed inspection of the search results. The complete table can be downloaded for further offline analysis and integration into other workflows.
+Below the heatmap, the results are also given as tables and charts:
+
+* **Counts by body part** (or by the chosen variable) – the number of matches per category, with the compounds and the dataset accessions behind them (Figure 6). **Download counts table** exports it.  
+* **Datasets distribution** – the number of spectral matches per dataset (Figure 7). Select the compound, stratify by a category, and choose how many datasets to show.  
+* **Merged dataset** – the table with all matched spectra and their associated metadata (Figure 8). It includes information such as delta mass, USI, charge, cosine score, number of matching peaks, dataset, status and the query scan, and allows detailed inspection of the search results. Click a column header to sort, and click **View** to open the mirror plot of the query against the match. The complete table can be downloaded with **Download full merged dataset** for offline analysis and integration into other workflows.
+
+![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_7.png)
+
+**Figure 6:** Counts by body part. (1) Table with the number of matches per category, and the compounds and datasets involved. (2) Button to download the counts table.
+
+![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_8.png)
+
+**Figure 7:** Datasets distribution. (1) Selectors for the compound, the category to stratify by and the number of datasets shown. (2) Bar chart of the spectral matches per dataset.
 
 ![](img/metaboapps/7_Reverse_Metabolomics/Reverse_Metabolomics_6.png)
 
-**Figure 6:** Data preview and export options. (1) Preview of the merged dataset with spectral match details and metadata. (2) Button to download the full merged dataset as a CSV file.
+**Figure 8:** Data preview and export options. (1) Preview of the merged dataset with spectral match details and metadata. (2) Button to download the full merged dataset.
 
 ## Citations
 
