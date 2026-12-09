@@ -52,6 +52,7 @@ Below is a list of currently available MetaboApps and their respective links:
 * CorrOmics: [https://corromics.gnps2.org/](https://corromics.gnps2.org/)   
 * Conjugated Metabolome Explorer: [https://conjugated-metabolome.gnps2.org/](https://conjugated-metabolome.gnps2.org/)   
 * Reverse Metabolomics: [https://reverse-metabolomics.gnps2.org/](https://reverse-metabolomics.gnps2.org/) 
+* LiBRA: [https://apps.gnps2.org/libra](https://apps.gnps2.org/libra)   
 
 For a detailed walkthrough on how to use each app – including required inputs, expected outputs, and example datasets go to the specific app documentation pages listed in the sidebar.
 
