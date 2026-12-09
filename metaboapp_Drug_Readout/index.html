@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1309,10 +1309,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#summary-metrics-tab" class="md-nav__link">
+  <a href="#drug-detection-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary Metrics Tab
+        Drug Detection Summary
       
     </span>
   </a>
@@ -1320,10 +1320,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#top-pharmacological-classes-tab" class="md-nav__link">
+  <a href="#top-pharmacological-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Top Pharmacological Classes Tab
+        Top Pharmacological Classes
       
     </span>
   </a>
@@ -1331,10 +1331,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#feature-annotation-table" class="md-nav__link">
+  <a href="#feature-annotations-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature Annotation Table
+        Feature Annotations Tab
       
     </span>
   </a>
@@ -1342,10 +1342,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#drug-detection" class="md-nav__link">
+  <a href="#drug-detection-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Drug Detection
+        Drug Detection Tab
       
     </span>
   </a>
@@ -1353,10 +1353,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#drug-class-summary" class="md-nav__link">
+  <a href="#class-summary-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Drug Class Summary
+        Class Summary Tab
       
     </span>
   </a>
@@ -1364,10 +1364,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#chemical-source-and-therapeutic-area-overview" class="md-nav__link">
+  <a href="#classification-overview-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chemical Source and Therapeutic Area Overview
+        Classification Overview Tab
       
     </span>
   </a>
@@ -1492,6 +1492,34 @@
     
   
     Reverse Metabolomics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metaboapp_LiBRA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LiBRA
   
 
     
@@ -2768,10 +2796,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#summary-metrics-tab" class="md-nav__link">
+  <a href="#drug-detection-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary Metrics Tab
+        Drug Detection Summary
       
     </span>
   </a>
@@ -2779,10 +2807,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#top-pharmacological-classes-tab" class="md-nav__link">
+  <a href="#top-pharmacological-classes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Top Pharmacological Classes Tab
+        Top Pharmacological Classes
       
     </span>
   </a>
@@ -2790,10 +2818,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#feature-annotation-table" class="md-nav__link">
+  <a href="#feature-annotations-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature Annotation Table
+        Feature Annotations Tab
       
     </span>
   </a>
@@ -2801,10 +2829,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#drug-detection" class="md-nav__link">
+  <a href="#drug-detection-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Drug Detection
+        Drug Detection Tab
       
     </span>
   </a>
@@ -2812,10 +2840,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#drug-class-summary" class="md-nav__link">
+  <a href="#class-summary-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Drug Class Summary
+        Class Summary Tab
       
     </span>
   </a>
@@ -2823,10 +2851,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#chemical-source-and-therapeutic-area-overview" class="md-nav__link">
+  <a href="#classification-overview-tab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chemical Source and Therapeutic Area Overview
+        Classification Overview Tab
       
     </span>
   </a>
@@ -2885,7 +2913,7 @@
 <h2 id="input-requirements">Input Requirements<a class="headerlink" href="#input-requirements" title="Permanent link">¶</a></h2>
 <ul>
 <li>
-<p>GNPS2 Task ID for a completed FBMN job (we recommend using the GNPS Drug Library mgf to increase the coverage of your drug detection, especially for drug metabolites. Spectral library can be downloaded from https://zenodo.org/records/15259192).</p>
+<p>GNPS2 Task ID for a completed FBMN or Everything Bagel job (for FBMN, we recommend using the GNPS Drug Library mgf to increase the coverage of your drug detection, especially for drug metabolites. Spectral library can be downloaded from https://zenodo.org/records/15259192). Alternatively, the app accepts your own files without a Task ID: the FBMN result tables, or a feature table together with a query MGF.</p>
 </li>
 <li>
 <p>Peak Area Threshold – only detections with peak area above this value will be considered</p>
@@ -2902,23 +2930,27 @@
 <p><strong>Figure 1:</strong> Example of selecting the GNPS Drug Library as input in the Feature-Based Molecular Networking workflow. (1) In the File Selection – Input Spectral Library Folder section, choose the desired library folder and click “Add Selected File to Input Spectral Library Folder.” (2) Confirm that the selected files appear in the File Selection – Input Spectral Library Folder list.</p>
 <h3 id="step-1-open-the-application">Step 1 – Open the application<a class="headerlink" href="#step-1-open-the-application" title="Permanent link">¶</a></h3>
 <p>Navigate to the Drug Readout App URL: <a href="https://drugreadouts.gnps2.org/">https://drugreadouts.gnps2.org/</a></p>
+<p>The analysis runs in your browser. Task and reference files are fetched directly from GNPS2 and Zenodo, and uploaded files stay on your computer.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_2.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_2.png"></a></p>
-<p><strong>Figure 2:</strong> Landing page of the Drug Readout App showing the main input panel (left)</p>
+<p><strong>Figure 2:</strong> Landing page of the Drug Readout App. The <strong>Inputs</strong> panel has three tabs: <strong>GNPS2 task</strong>, <strong>FBMN tables</strong> and <strong>Feature table + query MGF</strong>.</p>
 <h3 id="step-2-enter-the-task-id-and-configure-analysis-parameters">Step 2 – Enter the Task ID and configure analysis parameters<a class="headerlink" href="#step-2-enter-the-task-id-and-configure-analysis-parameters" title="Permanent link">¶</a></h3>
-<p>In this step, users can either load the example dataset provided in the app or enter their own GNPS2 FBMN Workflow Task ID. The <em>Peak Area Threshold</em> defines the minimum peak area required for a detection to be considered (default: 1000). Optionally, users can specify one or more substrings in the <em>Blank IDs</em> field (separated by “|”) to identify and exclude blank or control samples from the analysis (e.g., entering “QC” will remove all columns with “QC” in their name). If no blank IDs are provided, all columns will be included in the analysis.</p>
+<p>In the <strong>GNPS2 task</strong> tab, users can either click <strong>Load example</strong> to use the dataset provided in the app, or enter their own GNPS2 Task ID and choose the <strong>GNPS2 server</strong>. The app identifies the workflow of the job (FBMN or Everything Bagel) from its GNPS2 metadata. To use your own files instead, switch to the <strong>FBMN tables</strong> tab or the <strong>Feature table + query MGF</strong> tab. <strong>About the input files</strong> describes the files each tab expects.</p>
+<p>The <em>Peak area threshold</em> defines the minimum peak area required for a detection to be considered (default: 1000). Optionally, users can specify one or more substrings in the <em>Blank IDs</em> field (separated by “|”) to identify and exclude blank or control samples from the analysis (e.g., entering “QC” will remove all columns with “QC” in their name). If no blank IDs are provided, all columns will be included in the analysis.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_3.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_3.png"></a></p>
-<p><strong>Figure 3:</strong> Input panel of the <em>Drug Readout Analysis</em> app showing the configuration fields. (1) <strong>Load example</strong> – loads a preconfigured dataset for demonstration; (2) <strong>Task ID</strong> – field to enter the GNPS2 FBMN Workflow Task ID; (3) <strong>Peak Area Threshold</strong> – minimum peak area for detections to be included in the analysis (default: 1000); (4) <strong>Blank IDs</strong> – substrings to identify specific sample columns in the input table; (5) <strong>Run Analysis</strong> – starts the analysis with the provided parameters; (6) <strong>Restart Session</strong> – resets all fields and clears the session to start a new analysis from scratch.</p>
+<p><strong>Figure 3:</strong> Input panel of the <em>Drug Readout Analysis</em> app with the example loaded. (1) <strong>Load example</strong> – loads a preconfigured dataset for demonstration; (2) <strong>Task ID</strong> – field to enter the GNPS2 Task ID; (3) <strong>Peak area threshold</strong> – minimum peak area for detections to be included in the analysis (default: 1000); (4) <strong>Blank IDs</strong> – substrings to identify blank or control sample columns; (5) <strong>Run analysis</strong> – starts the analysis with the provided parameters; (6) <strong>Clear session</strong> – resets all fields and clears the session to start a new analysis from scratch. <strong>Fetch latest metadata</strong> fetches the current drug metadata.</p>
+<p>Click <strong>Run analysis</strong>. When it finishes, the app reports the number of drug-associated annotations and samples, the inputs panel collapses, and the results appear below.</p>
 <h3 id="step-3-view-the-results">Step 3 – View the Results<a class="headerlink" href="#step-3-view-the-results" title="Permanent link">¶</a></h3>
-<h4 id="summary-metrics-tab">Summary Metrics Tab<a class="headerlink" href="#summary-metrics-tab" title="Permanent link">¶</a></h4>
-<p>This initial view summarizes the detection of certain classes of  drugs across all samples (Supplementary Figure X). The <em>Specific Drug Categories</em> panel lists counts for predefined therapeutic groups (e.g., antibiotics, antidepressants, antihypertensives, proton pump inhibitors, statins, among others). The <em>Overall Summary</em> section displays the total number of unique drug classes detected (based on FDA pharmacologic classification), the number of samples containing at least one drug, and the total number of samples analyzed. These metrics allow rapid assessment of overall drug exposure in the dataset.</p>
+<h4 id="drug-detection-summary">Drug Detection Summary<a class="headerlink" href="#drug-detection-summary" title="Permanent link">¶</a></h4>
+<p>The first panels summarize the detection of drugs across all samples. <strong>Drug detection summary</strong> (1) reports the total number of samples, the number of drug categories detected (based on FDA pharmacologic classification), the number and percentage of samples with any drug, and the number of annotated features. <strong>Specific drug categories</strong> (2) lists the number and percentage of samples containing drugs of predefined therapeutic groups (e.g., antibiotics, antidepressants, antihypertensives, statins, among others). These metrics allow rapid assessment of overall drug exposure in the dataset.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_4.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_4.png"></a></p>
-<p><strong>Figure 4:</strong> Drug Detection Summary Statistics panel. <strong>(1)</strong> Summary Metrics tab selected to provide an overview of detection results. <strong>(2)</strong> Specific Drug Categories displays the number and percentage of samples containing drugs from selected therapeutic classes (e.g., antibiotics, antidepressants, statins, among others). <strong>(3)</strong> Overall Summary reports the total number of detected drug categories, the number and percentage of samples containing any drug, and the total number of samples analyzed.</p>
-<h4 id="top-pharmacological-classes-tab">Top Pharmacological Classes Tab<a class="headerlink" href="#top-pharmacological-classes-tab" title="Permanent link">¶</a></h4>
-<p>The <strong>Top Pharmacological Classes</strong> tab (Supplementary Figure X, 1) displays the most frequently detected drug classes in the dataset. The <strong>Drug Analogs</strong> option (Supplementary Figure X, 2) allows users to choose whether to include or exclude drug analog matches from the analysis. The <strong>Number of Top Classes to Display</strong> (Supplementary Figure X, 3) defines how many classes will be shown in the plot. All underlying data can be exported for downstream analysis using the <strong>Download data</strong> button (Supplementary Figure X, 5).</p>
+<p><strong>Figure 4:</strong> Drug detection summary. <strong>(1)</strong> Drug detection summary: total samples, drug categories, samples with any drug and annotated features. <strong>(2)</strong> Specific drug categories: number and percentage of samples containing drugs from selected therapeutic classes.</p>
+<h4 id="top-pharmacological-classes">Top Pharmacological Classes<a class="headerlink" href="#top-pharmacological-classes" title="Permanent link">¶</a></h4>
+<p>The <strong>Top pharmacological classes</strong> panel displays the most frequently detected drug classes in the dataset. <strong>Classes to display</strong> (1) defines how many classes are shown in the plot. The <strong>Drug analogs</strong> option (2) lets you include or exclude drug analog matches from the analysis. The bars (3) show the number and percentage of samples with at least one drug of each class. The underlying data can be exported with <strong>Download TSV</strong> (4).</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_5.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_5.png"></a></p>
-<p><strong>Figure 5: Top Pharmacological Classes panel.</strong> (1) <strong>Top Pharmacological Classes tab</strong> selected to display the most frequent drug classes in the dataset. (2) <strong>Drug Matching filter</strong> to include or exclude specific drug annotations in the counts. (3) <strong>Number of Top Classes to Display</strong> allows adjustment of how many classes are shown in the bar chart. (4) <strong>Bar plot</strong> showing the top pharmacological classes ranked by the percentage and number of samples containing at least one drug from each class. (5) <strong>Download data button</strong> to export the table underlying the plot for downstream analysis.</p>
-<h4 id="feature-annotation-table">Feature Annotation Table<a class="headerlink" href="#feature-annotation-table" title="Permanent link">¶</a></h4>
-<p>The Feature Annotation Table lists all detected features that match entries in the reference drug databases. Each row corresponds to a feature, showing:</p>
+<p><strong>Figure 5:</strong> Top pharmacological classes. (1) Number of classes to display. (2) Drug analogs filter to include or exclude analog matches. (3) Bar plot of the top pharmacological classes, ranked by the number of samples that contain at least one drug of each class. (4) Download of the table underlying the plot.</p>
+<p>The rest of the results are organized in four tabs: <strong>Feature annotations</strong>, <strong>Drug detection</strong>, <strong>Class summary</strong> and <strong>Classification overview</strong>.</p>
+<h4 id="feature-annotations-tab">Feature Annotations Tab<a class="headerlink" href="#feature-annotations-tab" title="Permanent link">¶</a></h4>
+<p>The <strong>Feature annotations</strong> tab lists all detected features that match entries in the reference drug databases. Each row corresponds to a feature, and the columns include:</p>
 <ul>
 <li>
 <p>Feature ID and Spectrum ID – identifiers for tracking the feature in GNPS2 and related workflows.</p>
@@ -2930,7 +2962,7 @@
 <p>Cosine Score – a measure of spectral similarity between the detected feature and the reference spectrum (values closer to 1.0 indicate higher confidence).</p>
 </li>
 <li>
-<p>Matched Peaks – the number of fragment ions that matched between the feature and the reference spectrum (higher counts generally mean more reliable matches). Annotations highlighted in <strong>red</strong> indicate <em>low confidence</em> matches (cosine score \&lt; 0.9 or ≤ 2 matched peaks) and should be interpreted with caution.</p>
+<p>Matched Peaks – the number of fragment ions that matched between the feature and the reference spectrum (higher counts generally mean more reliable matches). Annotations shaded as <em>low confidence</em> indicate matches (cosine score \&lt; 0.9 or ≤ 2 matched peaks) and should be interpreted with caution.</p>
 </li>
 <li>
 <p>Name_parent_compound - useful for drug metabolites to identify the parent drug.</p>
@@ -2942,21 +2974,22 @@
 <p>Pharmacologic class, therapeutic area, therapeutic indication: pharmacologic information about the drug, useful for downstream analysis.</p>
 </li>
 </ul>
-<p>You can use the <strong>Add Filter Field</strong> option to display specific compounds, drug classes, scores, or thresholds.  You could also delete certain rows in the table, for example to exclude unconfident annotations. After editing, click “Rerun Analysis with Edited Data”, and all the results will be updated. </p>
+<p>Features excluded by default are listed under <strong>Features excluded by default</strong>.</p>
+<p>You can use the <strong>Filter annotations</strong> field (1) to search any field of the table, for example specific compounds, drug classes or scores. You can also edit the blue classification cells. After editing, click <strong>Apply edits &amp; recalculate</strong> (2) and all the results will be updated. <strong>Remove low-confidence &amp; rerun</strong> (3) removes all low-confidence annotations in one step and recalculates. <strong>Download TSV</strong> (4) exports the table.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_6.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_6.png"></a></p>
-<p><strong>Figure 6:</strong> Feature Annotation Table. (1) Main results table showing matched drug annotations with associated metadata. (2) Filter controls to narrow the displayed results based on user-defined conditions. (3) Current number of results matching the applied filters.</p>
-<h4 id="drug-detection">Drug Detection<a class="headerlink" href="#drug-detection" title="Permanent link">¶</a></h4>
-<p>The <em>Comparison</em> tab provides an overall of detections with and without drug analogs. In the Drug Detection section (Supplementary Figure S19), users can first select the drug categories they wish to examine from the category selector at the top of the panel. Once selected, these categories populate the Detection Comparison table, which reports the number of samples containing only the parent drug and numbers  when analogs are also included. We also provide a bar plot to visualize these results. The <em>Table</em> tab provides detection of the drug classes in each sample in a tabulated format.![][image7]</p>
+<p><strong>Figure 6:</strong> Feature annotations tab. (1) Filter field. (2) Apply edits &amp; recalculate. (3) Remove low-confidence annotations &amp; rerun. (4) Download TSV. (5) Table of matched drug annotations with associated metadata.</p>
+<h4 id="drug-detection-tab">Drug Detection Tab<a class="headerlink" href="#drug-detection-tab" title="Permanent link">¶</a></h4>
+<p>The <strong>Drug detection</strong> tab reports, for each sample, whether a drug of each pharmacological class was detected (<em>Yes</em> or <em>No</em>, with detections highlighted). Use <strong>Show results</strong> (2) to choose between excluding or including drug analogs, and <strong>Download TSV</strong> (3) to export the table.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_7.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_7.png"></a></p>
-<p><strong>Figure 7:</strong> Drug Detection panel. (1) Main section displaying drug detection results; (2) selection of drug categories for comparison; (3) detection comparison table showing counts with and without analogs; (4) bar plot illustrating the impact of including analogs.</p>
-<h4 id="drug-class-summary">Drug Class Summary<a class="headerlink" href="#drug-class-summary" title="Permanent link">¶</a></h4>
-<p>The <em>Drug Class Summary</em> section provides an overview of how drug classes co-occur across the analyzed samples. The <em>Drug Class Co-occurrence Analysis</em> uses an UpSet plot to visualize unique combinations of drug classes, where each bar represents the number of samples containing that specific combination. Users can choose to include or exclude drug analogs from the analysis and can adjust the number of top classes displayed, as well as the maximum number of samples considered in the plot. This view helps identify common co-occurrence patterns that may be biologically or clinically relevant.</p>
+<p><strong>Figure 7:</strong> Drug detection tab. (1) Tab selector. (2) Choice between results excluding or including drug analogs. (3) Download TSV. (4) Detection table with one row per sample and one column per drug class.</p>
+<h4 id="class-summary-tab">Class Summary Tab<a class="headerlink" href="#class-summary-tab" title="Permanent link">¶</a></h4>
+<p>The <strong>Class summary</strong> tab provides an overview of how drug classes co-occur across the analyzed samples. The UpSet plot (4) shows the unique combinations of drug classes: each top bar is the number of samples containing exactly that combination, the left bars count the samples containing each class, and the connected dots identify the classes in each combination. You can adjust the number of top classes displayed and the maximum number of samples considered, and include or exclude drug analogs (2). Use the download buttons (3) to save the plot as SVG or the table as TSV. This view helps identify common co-occurrence patterns that may be biologically or clinically relevant.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_8.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_8.png"></a></p>
-<p><strong>Figure 8:</strong> Drug Class Summary tab. (1) Main section displaying drug class co-occurrence analysis; (2) controls for including/excluding analogs, selecting number of top classes, and setting maximum samples; (3) UpSet plot showing unique combinations of drug classes across samples.</p>
-<h4 id="chemical-source-and-therapeutic-area-overview">Chemical Source and Therapeutic Area Overview<a class="headerlink" href="#chemical-source-and-therapeutic-area-overview" title="Permanent link">¶</a></h4>
-<p>The Chemical Source and Therapeutic Area Overview provides a Sankey diagram summarizing the drug detections  based on therapeutic areas, pharmacological classes, and detected drug names. Widths of the bars and links are proportional to numbers of samples detected in this class. Users can control how many therapeutic areas and pharmacological classes are displayed, as well as whether drug analogs are included or excluded from the visualization. </p>
+<p><strong>Figure 8:</strong> Class summary tab. (1) Tab selector. (2) Controls for the number of top classes, the maximum number of samples and the inclusion of analogs. (3) Download plot (SVG) and table (TSV). (4) UpSet plot showing the combinations of drug classes across samples.</p>
+<h4 id="classification-overview-tab">Classification Overview Tab<a class="headerlink" href="#classification-overview-tab" title="Permanent link">¶</a></h4>
+<p>The <strong>Classification overview</strong> tab shows a Sankey diagram that links therapeutic areas, pharmacological classes and parent compounds. The width of the flows is proportional to the number of detections across samples. Users can control how many therapeutic areas and pharmacological classes are displayed, whether drug analogs are included or excluded (2), and download the diagram as SVG (3).</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/metaboapps/3_Drug_Readout/Drug_Readout_9.png" data-desc-position="bottom"><img alt="" src="../img/metaboapps/3_Drug_Readout/Drug_Readout_9.png"></a></p>
-<p><strong>Figure 9</strong>: Chemical Source and Therapeutic Area Overview tab. (1) Main section with Sankey diagram visualization; (2) controls for number of therapeutic areas, number of pharmacological classes, and inclusion/exclusion of analogs; (3) Sankey diagram linking therapeutic areas to pharmacological classes and drug names.</p>
+<p><strong>Figure 9:</strong> Classification overview tab. (1) Tab selector. (2) Controls for the number of therapeutic areas and pharmacological classes, and for the analogs. (3) Download SVG. (4) Sankey diagram linking therapeutic areas, pharmacological classes and parent compounds.</p>
 
 
 
@@ -2977,7 +3010,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="November 18, 2026 18:30:30 UTC">November 18, 2026 18:30:30</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 9, 2026 17:43:13 UTC">December 9, 2026 17:43:13</span>
   </span>
 
     
