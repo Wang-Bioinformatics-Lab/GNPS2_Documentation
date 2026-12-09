@@ -38,23 +38,25 @@ After submitting and completing a job on GNPS2 (e.g., FBMN), users can launch Me
 
 Each MetaboApp can also be accessed directly through its public web URL, without navigating through the GNPS2 interface. This is useful for users who already know the app they want to use and have their GNPS2 Task ID ready.
 
-Below is a list of currently available MetaboApps and their respective links:
+Below is a table of currently available MetaboApps, with links to each app and its documentation:
 
-* PostMN MassQL: [https://massqlpostmn.gnps2.org/](https://massqlpostmn.gnps2.org/)   
-* Multi-step MassQL: [https://multistep-massql.gnps2.org/](https://multistep-massql.gnps2.org/)   
+| MetaboApp | App link | Documentation |
+| --- | --- | --- |
+| PostMN MassQL | [massqlpostmn.gnps2.org](https://massqlpostmn.gnps2.org/) | [Documentation](metaboapp_PostMN_MassQL.md) |
+| Multi-step MassQL | [multistep-massql.gnps2.org](https://multistep-massql.gnps2.org/) | [Documentation](metaboapp_Multi-Step_MassQL.md) |
+| Drug readout | [drugreadouts.gnps2.org](https://drugreadouts.gnps2.org/) | [Documentation](metaboapp_Drug_Readout.md) |
+| Food readout | [foodreadouts.gnps2.org](https://foodreadouts.gnps2.org/) | [Documentation](metaboapp_Food_Readout.md) |
+| CMMC dashboard | [cmmc-dashboard.gnps2.org](https://cmmc-dashboard.gnps2.org/) | [Documentation](metaboapp_CMMC_dashboard.md) |
+| FBMN Stats | [fbmn-statsguide.gnps2.org](https://fbmn-statsguide.gnps2.org/) | — |
+| Chemprop | [chemprop.gnps2.org](https://chemprop.gnps2.org/) | — |
+| CorrOmics | [corromics.gnps2.org](https://corromics.gnps2.org/) | — |
+| Conjugated Metabolome Explorer | [conjugated-metabolome.gnps2.org](https://conjugated-metabolome.gnps2.org/) | [Documentation](metaboapp_Conjugated_Metabolome_Explorer.md) |
+| Reverse Metabolomics | [reverse-metabolomics.gnps2.org](https://reverse-metabolomics.gnps2.org/) | [Documentation](metaboapp_Reverse_Metabolomics.md) |
+| LiBRA | [apps.gnps2.org/libra](https://apps.gnps2.org/libra) | [Documentation](metaboapp_LiBRA.md) |
 
 [//]: # (* Reference Data-Driven: [https://gnps-rdd.streamlit.app/]&#40;https://gnps-rdd.streamlit.app/&#41;   )
-* Drug readout: [https://drugreadouts.gnps2.org/](https://drugreadouts.gnps2.org/)   
-* Food readout: [https://foodreadouts.gnps2.org/](https://foodreadouts.gnps2.org/)   
-* CMMC dashboard: [https://cmmc-dashboard.gnps2.org/](https://cmmc-dashboard.gnps2.org/)   
-* FBMN Stats: [https://fbmn-statsguide.gnps2.org/](https://fbmn-statsguide.gnps2.org/)   
-* Chemprop: [https://chemprop.gnps2.org/](https://chemprop.gnps2.org/)   
-* CorrOmics: [https://corromics.gnps2.org/](https://corromics.gnps2.org/)   
-* Conjugated Metabolome Explorer: [https://conjugated-metabolome.gnps2.org/](https://conjugated-metabolome.gnps2.org/)   
-* Reverse Metabolomics: [https://reverse-metabolomics.gnps2.org/](https://reverse-metabolomics.gnps2.org/) 
-* LiBRA: [https://apps.gnps2.org/libra](https://apps.gnps2.org/libra)   
 
-For a detailed walkthrough on how to use each app – including required inputs, expected outputs, and example datasets go to the specific app documentation pages listed in the sidebar.
+The documentation pages give a detailed walkthrough of each app, including required inputs, expected outputs, and example datasets.
 
 ## Data Requirements & Recommendations
 
